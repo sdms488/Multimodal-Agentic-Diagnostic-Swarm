@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/stark/Projects/diagnostic-swarm/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/stark/Projects/diagnostic-swarm/backend
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.14.1, langsmith-0.9.3
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 67 items
+
+app/tests/test_agents.py::test_electrical_result_schema PASSED           [  1%]
+app/tests/test_agents.py::test_mechanical_result_schema PASSED           [  2%]
+app/tests/test_agents.py::test_safety_result_schema PASSED               [  4%]
+app/tests/test_agents.py::test_maintenance_result_schema PASSED          [  5%]
+app/tests/test_agents.py::test_diagnostic_state_schema PASSED            [  7%]
+app/tests/test_agents.py::test_node_factory_function PASSED              [  8%]
+app/tests/test_agents.py::test_base_agent_parse_json PASSED              [ 10%]
+app/tests/test_agents.py::test_electrical_agent_reasoning PASSED         [ 11%]
+app/tests/test_agents.py::test_mechanical_agent_reasoning PASSED         [ 13%]
+app/tests/test_agents.py::test_safety_agent_empty_input PASSED           [ 14%]
+app/tests/test_agents.py::test_maintenance_agent_reasoning PASSED        [ 16%]
+app/tests/test_agents.py::test_vision_result_schema PASSED               [ 17%]
+app/tests/test_agents.py::test_ocr_result_schema PASSED                  [ 19%]
+app/tests/test_agents.py::test_video_result_schema PASSED                [ 20%]
+app/tests/test_agents.py::test_retrieval_result_schema PASSED            [ 22%]
+app/tests/test_agents.py::test_machine_memory_result_schema PASSED       [ 23%]
+app/tests/test_agents.py::test_consensus_result_schema PASSED            [ 25%]
+app/tests/test_agents.py::test_agent_vote_schema PASSED                  [ 26%]
+app/tests/test_agents.py::test_swarm_state_schema PASSED                 [ 28%]
+app/tests/test_agents.py::test_swarm_diagnosis_request_schema PASSED     [ 29%]
+app/tests/test_agents.py::test_swarm_diagnosis_response_schema PASSED    [ 31%]
+app/tests/test_api.py::test_swarm_diagnosis_request_validation PASSED    [ 32%]
+app/tests/test_api.py::test_swarm_diagnosis_response_validation PASSED   [ 34%]
+app/tests/test_api.py::test_machine_create_validation PASSED             [ 35%]
+app/tests/test_api.py::test_health_endpoint_response PASSED              [ 37%]
+app/tests/test_api.py::test_error_response_schema PASSED                 [ 38%]
+app/tests/test_api.py::test_success_response_schema PASSED               [ 40%]
+app/tests/test_api.py::test_agent_vote_serialization PASSED              [ 41%]
+app/tests/test_api.py::test_swarm_state_serialization PASSED             [ 43%]
+app/tests/test_api.py::test_report_data_serialization PASSED             [ 44%]
+app/tests/test_api.py::test_confidence_validation PASSED                 [ 46%]
+app/tests/test_api.py::test_vision_result_parsing PASSED                 [ 47%]
+app/tests/test_api.py::test_ocr_result_parsing PASSED                    [ 49%]
+app/tests/test_api.py::test_diagnosis_steps_schema PASSED                [ 50%]
+app/tests/test_api.py::test_paginated_response_schema PASSED             [ 52%]
+app/tests/test_integration.py::test_diagnostic_state_creation PASSED     [ 53%]
+app/tests/test_integration.py::test_consensus_agent_build_context PASSED [ 55%]
+app/tests/test_integration.py::test_consensus_agent_build_context_all PASSED [ 56%]
+app/tests/test_integration.py::test_consensus_agent_build_votes PASSED   [ 58%]
+app/tests/test_integration.py::test_vision_agent_build_prompt PASSED     [ 59%]
+app/tests/test_integration.py::test_ocr_agent_build_prompt PASSED        [ 61%]
+app/tests/test_integration.py::test_video_agent_build_prompt PASSED      [ 62%]
+app/tests/test_integration.py::test_mechanical_agent_build_prompt PASSED [ 64%]
+app/tests/test_integration.py::test_electrical_agent_build_prompt PASSED [ 65%]
+app/tests/test_integration.py::test_safety_agent_build_prompt PASSED     [ 67%]
+app/tests/test_integration.py::test_maintenance_agent_build_prompt PASSED [ 68%]
+app/tests/test_integration.py::test_retrieval_agent_no_machine_id PASSED [ 70%]
+app/tests/test_integration.py::test_vision_agent_no_images PASSED        [ 71%]
+app/tests/test_integration.py::test_ocr_agent_no_images PASSED           [ 73%]
+app/tests/test_integration.py::test_video_agent_no_videos PASSED         [ 74%]
+app/tests/test_integration.py::test_machine_memory_agent_no_machine_id PASSED [ 76%]
+app/tests/test_integration.py::test_diagnostic_graph_node_registration PASSED [ 77%]
+app/tests/test_integration.py::test_diagnostic_graph_tier_structure PASSED [ 79%]
+app/tests/test_integration.py::test_report_agent_enhance_prompt PASSED   [ 80%]
+app/tests/test_services.py::test_gemini_service_init PASSED              [ 82%]
+app/tests/test_services.py::test_vectorstore_compute_confidence PASSED   [ 83%]
+app/tests/test_services.py::test_vectorstore_compute_confidence_empty PASSED [ 85%]
+app/tests/test_services.py::test_vectorstore_add_documents_empty PASSED  [ 86%]
+app/tests/test_services.py::test_vectorstore_search_no_results PASSED    [ 88%]
+app/tests/test_services.py::test_gemini_generate_embedding_empty PASSED  [ 89%]
+app/tests/test_services.py::test_gemini_generate_embeddings PASSED       [ 91%]
+app/tests/test_services.py::test_gemini_call_method PASSED               [ 92%]
+app/tests/test_services.py::test_faiss_index_normalization PASSED        [ 94%]
+app/tests/test_services.py::test_metadata_structure PASSED               [ 95%]
+app/tests/test_services.py::test_metadata_chunk_add PASSED               [ 97%]
+app/tests/test_services.py::test_json_parse_valid PASSED                 [ 98%]
+app/tests/test_services.py::test_json_parse_invalid PASSED               [100%]
+
+=============================== warnings summary ===============================
+app/tests/test_agents.py::test_node_factory_function
+  /home/stark/Projects/diagnostic-swarm/backend/app/tests/test_agents.py:174: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DiagnosticState(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 67 passed, 1 warning in 0.49s =========================

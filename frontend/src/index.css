@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Theme Tokens (Tailwind + CSS variable bridge) ── */
+@theme {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-card);
+  --color-card-foreground: var(--text-primary);
+  --color-primary: var(--accent-blue);
+  --color-primary-foreground: var(--accent-blue-dark);
+  --color-secondary: var(--bg-hover);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted: var(--bg-input);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent-mint);
+  --color-accent-foreground: var(--accent-mint-dark);
+  --color-destructive: #FCA5A5;
+  --color-destructive-foreground: #D14959;
+  --color-border: var(--border-subtle);
+  --color-input: var(--bg-input);
+  --color-ring: var(--border-focus);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* ── Raw CSS variables for inline styles & JS ── */
+:root {
+  --bg-page: #FAFBFC;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-hover: #F3F6FA;
+  --bg-input: #F7F9FC;
+  --border-subtle: #EEF1F5;
+  --border-focus: #A8C8EC;
+  --accent-blue: #A8C8EC;
+  --accent-blue-dark: #5B8DC9;
+  --accent-blue-bg: #EBF3FB;
+  --accent-mint: #A8E6C1;
+  --accent-mint-dark: #2F9E5E;
+  --accent-mint-bg: #E8F8EF;
+  --accent-amber: #F5D9A8;
+  --accent-amber-dark: #B8860B;
+  --accent-amber-bg: #FFF6E5;
+  --accent-rose: #F2B8C2;
+  --accent-rose-dark: #D14959;
+  --accent-rose-bg: #FDECEE;
+  --accent-lavender: #C9C5F0;
+  --accent-lavender-dark: #6B5FD0;
+  --accent-lavender-bg: #F0EFF9;
+  --text-primary: #1A2233;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --text-inverse: #FFFFFF;
+  --status-healthy-bg: #E8F8EF;
+  --status-healthy-text: #2F9E5E;
+  --status-healthy-border: #A8E6C1;
+  --status-warning-bg: #FFF6E5;
+  --status-warning-text: #B8860B;
+  --status-warning-border: #F5D9A8;
+  --status-critical-bg: #FDECEE;
+  --status-critical-text: #D14959;
+  --status-critical-border: #F2B8C2;
+  --status-running-bg: #EBF3FB;
+  --status-running-text: #5B8DC9;
+  --status-running-border: #A8C8EC;
+  --status-completed-bg: #E8F8EF;
+  --status-completed-text: #2F9E5E;
+  --status-completed-border: #A8E6C1;
+  --status-failed-bg: #FDECEE;
+  --status-failed-text: #D14959;
+  --status-failed-border: #F2B8C2;
+  --status-pending-bg: #F3F4F6;
+  --status-pending-text: #6B7280;
+  --status-pending-border: #D1D5DB;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 2px 8px rgba(20, 30, 50, 0.06);
+  --shadow-card: 0 4px 16px rgba(20, 30, 50, 0.08);
+  --shadow-elevated: 0 8px 32px rgba(20, 30, 50, 0.12);
+  --shadow-sidebar: 2px 0 16px rgba(20, 30, 50, 0.05);
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+  --transition-base: 180ms ease;
+}
+
+.dark {
+  --bg-page: #0F1420;
+  --bg-card: #161D2E;
+  --bg-sidebar: #131929;
+  --bg-hover: #1E2640;
+  --bg-input: #1E2640;
+  --border-subtle: #232B3D;
+  --border-focus: #5B8DC9;
+  --text-primary: #EAEFF7;
+  --text-secondary: #9AA4B8;
+  --text-muted: #6B7280;
+  --accent-blue: #7BB3E8;
+  --accent-blue-bg: #1A2D45;
+  --accent-mint: #7DD4A8;
+  --accent-mint-bg: #142A1E;
+  --accent-amber: #E8C27A;
+  --accent-amber-bg: #2A1F0A;
+  --accent-rose: #E89AA8;
+  --accent-rose-bg: #2A1118;
+  --accent-lavender: #A8A3E8;
+  --accent-lavender-bg: #1A1840;
+  --status-healthy-bg: #142A1E;
+  --status-healthy-text: #7DD4A8;
+  --status-healthy-border: #2F9E5E;
+  --status-warning-bg: #2A1F0A;
+  --status-warning-text: #E8C27A;
+  --status-warning-border: #B8860B;
+  --status-critical-bg: #2A1118;
+  --status-critical-text: #E89AA8;
+  --status-critical-border: #D14959;
+  --status-running-bg: #1A2D45;
+  --status-running-text: #7BB3E8;
+  --status-completed-bg: #142A1E;
+  --status-failed-bg: #2A1118;
+  --status-pending-bg: #1E2640;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-sidebar: 2px 0 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Global Effects ── */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(168, 200, 236, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(201, 197, 240, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(168, 230, 193, 0.08) 0%, transparent 60%),
+    var(--bg-page);
+  animation: aurora-shift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes aurora-shift {
+  0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  33% { background-position: 100% 0%, 0% 100%, 50% 50%; }
+  66% { background-position: 50% 100%, 50% 0%, 0% 50%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-online {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Utilities ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.4) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

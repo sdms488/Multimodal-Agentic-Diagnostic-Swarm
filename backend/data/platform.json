@@ -1,0 +1,33 @@
+{
+  "alerts": [
+    {
+      "id": "ALT-01",
+      "machineId": "AC-008",
+      "machineName": "Air Compressor 8",
+      "severity": "Critical",
+      "message": "Critical temperature limit exceeded (94\u00b0C).",
+      "timestamp": "2026-06-26T09:12:00Z",
+      "dismissed": false
+    }
+  ],
+  "companies": [
+    {
+      "id": "COM-01",
+      "name": "Apex Heavy Industrials",
+      "industry": "Manufacturing",
+      "location": "Detroit, MI",
+      "machinesCount": 15,
+      "contactEmail": "ops@apex-heavy.com"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-02",
+      "name": "Marcus Vance",
+      "email": "marcus@diagnostics.com",
+      "role": "Technician",
+      "department": "Maintenance"
+    }
+  ],
+  "activities": []
+}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Data
+data/uploads/*
+data/reports/*
+data/vector_store/*
+*.db
+!data/diagnostic.db
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

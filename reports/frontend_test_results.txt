@@ -1,0 +1,16 @@
+
+> diagnostic-swarm@1.0.0 test
+> vitest run
+
+12:08:54 PM [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+12:08:54 PM [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+Both esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
+
+ RUN  v4.1.9 /home/stark/Projects/diagnostic-swarm/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  12:08:55
+   Duration  2.37s (transform 155ms, setup 128ms, import 568ms, tests 112ms, environment 2.05s)
+
